@@ -1,0 +1,12 @@
+{
+  "name": "calculator-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first calculator progressive web app",
+  "scripts": {
+    "test": "node --test tests/",
+    "icons": "node scripts/make-icons.mjs",
+    "start": "python3 -m http.server 8080"
+  }
+}
