@@ -190,14 +190,22 @@ function renderIcon(size, { rounded }) {
 mkdirSync(ICONS_DIR, { recursive: true });
 
 const targets = [
-  { file: 'icon-192.png', size: 192, rounded: true },
-  { file: 'icon-512.png', size: 512, rounded: true },
-  { file: 'icon-maskable-512.png', size: 512, rounded: false },
-  { file: 'apple-touch-icon.png', size: 180, rounded: false },
+  { dir: ICONS_DIR, file: 'icon-192.png', size: 192, rounded: true },
+  { dir: ICONS_DIR, file: 'icon-512.png', size: 512, rounded: true },
+  { dir: ICONS_DIR, file: 'icon-maskable-512.png', size: 512, rounded: false },
+  { dir: ICONS_DIR, file: 'apple-touch-icon.png', size: 180, rounded: false },
+  // Android launcher icons (legacy densities; API 26+ uses the adaptive icon XML)
+  { dir: join(ROOT, 'android/app/src/main/res/mipmap-mdpi'), file: 'ic_launcher.png', size: 48, rounded: true },
+  { dir: join(ROOT, 'android/app/src/main/res/mipmap-hdpi'), file: 'ic_launcher.png', size: 72, rounded: true },
+  { dir: join(ROOT, 'android/app/src/main/res/mipmap-xhdpi'), file: 'ic_launcher.png', size: 96, rounded: true },
+  { dir: join(ROOT, 'android/app/src/main/res/mipmap-xxhdpi'), file: 'ic_launcher.png', size: 144, rounded: true },
+  { dir: join(ROOT, 'android/app/src/main/res/mipmap-xxxhdpi'), file: 'ic_launcher.png', size: 192, rounded: true },
 ];
 
-for (const { file, size, rounded } of targets) {
+for (const { dir, file, size, rounded } of targets) {
+  mkdirSync(dir, { recursive: true });
   const png = renderIcon(size, { rounded });
-  writeFileSync(join(ICONS_DIR, file), png);
-  console.log(`wrote icons/${file} (${size}x${size}, ${(png.length / 1024).toFixed(1)} KB)`);
+  const outPath = join(dir, file);
+  writeFileSync(outPath, png);
+  console.log(`wrote ${outPath.slice(ROOT.length + 1)} (${size}x${size}, ${(png.length / 1024).toFixed(1)} KB)`);
 }
